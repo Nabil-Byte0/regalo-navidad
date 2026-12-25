@@ -12,7 +12,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     
     <style>
-        /* Paleta y estilos base navideños */
         :root {
             --christmas-red: #8b0000;
             --christmas-deep-red: #4a0404;
@@ -32,7 +31,6 @@
             overflow-x: hidden;
         }
 
-        /* Fuente caligráfica */
         .font-christmas {
             font-family: 'Great Vibes', cursive;
         }
@@ -41,7 +39,6 @@
             font-family: 'Inter', sans-serif;
         }
 
-        /* Lienzo de nieve y confeti */
         #snow-canvas, #confetti-canvas {
             position: fixed;
             top: 0;
@@ -50,23 +47,11 @@
             height: 100%;
             pointer-events: none;
         }
-        #snow-canvas {
-            z-index: 1;
-        }
-        #confetti-canvas {
-            z-index: 50;
-        }
+        #snow-canvas { z-index: 1; }
+        #confetti-canvas { z-index: 50; }
 
-        /* Efecto de letras brillantes (Shimmer Dorado y Blanco) */
         .sparkle-text {
-            background: linear-gradient(
-                110deg,
-                #fffdf9 15%,
-                #ffe066 35%,
-                #ffd700 50%,
-                #fffdf9 65%,
-                #f5d061 85%
-            );
+            background: linear-gradient(110deg, #fffdf9 15%, #ffe066 35%, #ffd700 50%, #fffdf9 65%, #f5d061 85%);
             background-size: 250% auto;
             -webkit-background-clip: text;
             background-clip: text;
@@ -75,16 +60,8 @@
             text-shadow: 0 0 18px rgba(255, 215, 0, 0.35);
         }
 
-        /* Versión sutil de brillo para los párrafos largos para máxima legibilidad */
         .sparkle-body {
-            background: linear-gradient(
-                120deg,
-                #fffdf9 20%,
-                #fff3b0 45%,
-                #ffffff 55%,
-                #ffe58f 75%,
-                #fffdf9 90%
-            );
+            background: linear-gradient(120deg, #fffdf9 20%, #fff3b0 45%, #ffffff 55%, #ffe58f 75%, #fffdf9 90%);
             background-size: 280% auto;
             -webkit-background-clip: text;
             background-clip: text;
@@ -98,7 +75,6 @@
             100% { background-position: 250% center; }
         }
 
-        /* Estrellitas/Destellos parpadeantes alrededor de la carta */
         .twinkle-star {
             position: absolute;
             color: #ffd700;
@@ -112,7 +88,6 @@
             50% { opacity: 1; transform: scale(1.25) rotate(18deg); }
         }
 
-        /* Animación de la caja de regalo */
         @keyframes giftFloat {
             0%, 100% { transform: translateY(0) rotate(-1deg); }
             50% { transform: translateY(-10px) rotate(1deg); }
@@ -133,7 +108,6 @@
             animation: giftOpenShake 0.7s ease-in forwards;
         }
 
-        /* Transición suave para revelar la carta */
         @keyframes letterAppear {
             0% { opacity: 0; transform: translateY(25px) scale(0.95); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -142,7 +116,6 @@
             animation: letterAppear 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        /* Botón dorado festivo */
         .btn-gold {
             background: linear-gradient(135deg, #ffd700 0%, #f0b429 50%, #e09f1f 100%);
             color: #4a0404;
@@ -157,7 +130,6 @@
             transform: translateY(1px) scale(0.98);
         }
 
-        /* Tarjeta translúcida navideña */
         .christmas-card {
             background: linear-gradient(160deg, rgba(110, 10, 18, 0.88) 0%, rgba(58, 6, 12, 0.94) 60%, rgba(12, 48, 34, 0.92) 100%);
             border: 2px solid rgba(255, 215, 0, 0.55);
@@ -171,12 +143,17 @@
 </head>
 <body class="flex items-center justify-center p-4 sm:p-6 md:p-10 relative">
 
+    <!-- AUDIO REAL: Mi Burrito Sabanero -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="./mi_burrito_sabanero.mp3" type="audio/mpeg">
+    </audio>
+
     <!-- Fondo animado de nieve -->
     <canvas id="snow-canvas"></canvas>
     <!-- Lienzo para confeti y chispas doradas -->
     <canvas id="confetti-canvas"></canvas>
 
-    <!-- Control flotante de música (Mi Burrito Sabanero) -->
+    <!-- Control flotante de música -->
     <button id="music-toggle" aria-label="Reproducir o pausar Mi Burrito Sabanero"
         class="fixed top-4 right-4 z-40 flex items-center gap-2 px-3.5 py-2 rounded-full bg-black/50 border border-yellow-400/60 text-yellow-200 backdrop-blur-md shadow-lg hover:bg-black/70 transition-all text-xs sm:text-sm font-ui">
         <span id="music-icon" class="text-base leading-none">🔇</span>
@@ -197,24 +174,17 @@
             <div id="gift-box" class="gift-float cursor-pointer my-6 relative group" role="button" tabindex="0" aria-label="Abrir regalo de Navidad">
                 <div class="absolute inset-0 bg-yellow-400/20 blur-3xl rounded-full scale-110 group-hover:bg-yellow-400/30 transition-all"></div>
                 <svg class="w-44 h-44 sm:w-56 sm:h-56 relative drop-shadow-2xl" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Lazo superior -->
                     <path d="M100 58 C78 24, 34 32, 54 62 C68 78, 94 68, 100 58 Z" fill="#ffd700" stroke="#c78d00" stroke-width="3"/>
                     <path d="M100 58 C122 24, 166 32, 146 62 C132 78, 106 68, 100 58 Z" fill="#ffd700" stroke="#c78d00" stroke-width="3"/>
                     <circle cx="100" cy="60" r="10" fill="#ffea75" stroke="#c78d00" stroke-width="2.5"/>
-                    <!-- Tapa -->
                     <rect x="28" y="60" width="144" height="34" rx="8" fill="#b30000" stroke="#ffd700" stroke-width="3"/>
-                    <!-- Cinta tapa -->
                     <rect x="88" y="60" width="24" height="34" fill="#ffd700"/>
-                    <!-- Cuerpo de la caja -->
                     <rect x="38" y="94" width="124" height="84" rx="10" fill="#8b0000" stroke="#ffd700" stroke-width="3"/>
-                    <!-- Cinta vertical -->
                     <rect x="88" y="94" width="24" height="84" fill="#ffd700"/>
-                    <!-- Etiqueta -->
                     <g transform="rotate(-12 145 110)">
                         <rect x="118" y="98" width="60" height="28" rx="4" fill="#fffdf9" stroke="#d4af37" stroke-width="2"/>
                         <text x="148" y="116" text-anchor="middle" fill="#8b0000" font-size="9.5" font-weight="bold" font-family="Inter, sans-serif">Para: Santa</text>
                     </g>
-                    <!-- Destellos -->
                     <path d="M24 44 L27 52 L35 55 L27 58 L24 66 L21 58 L13 55 L21 52 Z" fill="#ffe57f"/>
                     <path d="M174 34 L176 40 L182 42 L176 44 L174 50 L172 44 L166 42 L172 40 Z" fill="#ffe57f"/>
                 </svg>
@@ -237,7 +207,6 @@
         <section id="letter-screen" class="hidden">
             <div class="christmas-card rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
                 
-                <!-- Estrellitas / destellos decorativos en las esquinas -->
                 <span class="twinkle-star text-xl sm:text-2xl top-4 left-5" style="animation-delay: 0s;">✦</span>
                 <span class="twinkle-star text-sm sm:text-base top-10 right-8" style="animation-delay: 0.7s;">✧</span>
                 <span class="twinkle-star text-lg sm:text-xl bottom-16 left-6" style="animation-delay: 1.2s;">✦</span>
@@ -245,13 +214,11 @@
                 <span class="twinkle-star text-xs sm:text-sm top-1/2 left-3" style="animation-delay: 1.6s;">✦</span>
                 <span class="twinkle-star text-xs sm:text-sm top-1/3 right-3" style="animation-delay: 0.9s;">✧</span>
 
-                <!-- Fecha de entrega superior -->
                 <div class="flex items-center justify-between border-b border-yellow-400/30 pb-4 mb-6 text-xs text-yellow-200/80 font-ui">
                     <span>🎄 Navidad 2026</span>
                     <span>Fecha de entrega: 12:00 AM · 25 de diciembre</span>
                 </div>
 
-                <!-- Encabezado de la carta -->
                 <header class="text-center mb-7">
                     <h2 class="font-christmas text-4xl sm:text-5xl md:text-6xl sparkle-text leading-snug">
                         Querida Santa (Mi amor)...
@@ -259,7 +226,6 @@
                     <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-yellow-400 to-transparent mx-auto mt-3"></div>
                 </header>
 
-                <!-- Cuerpo de la carta con efecto de brillo -->
                 <article class="space-y-5 text-base sm:text-lg leading-relaxed text-justify sm:text-left sparkle-body font-medium">
                     <p>
                         Hoy, justo cuando el reloj marca la medianoche y comienza la Navidad, quise escribirte esta carta como si fueras mi Santa Claus… porque la verdad es que el mejor regalo que podría recibir este año no viene envuelto en papel ni debajo de un árbol, sino en tu sonrisa y en tu perdón.
@@ -275,7 +241,6 @@
                     </p>
                 </article>
 
-                <!-- Firma -->
                 <div class="mt-8 pt-6 border-t border-yellow-400/25 text-right">
                     <p class="text-sm sm:text-base text-yellow-200/90 italic">Con todo mi amor,</p>
                     <p class="font-christmas text-3xl sm:text-4xl sparkle-text mt-1">
@@ -283,7 +248,6 @@
                     </p>
                 </div>
 
-                <!-- Sección Interactiva de Perdón -->
                 <div id="forgiveness-section" class="mt-9 text-center bg-black/25 rounded-2xl p-5 sm:p-6 border border-yellow-400/30">
                     <p class="font-christmas text-3xl sm:text-4xl text-yellow-200 mb-4">
                         ¿Me perdonas?
@@ -294,7 +258,6 @@
                     </button>
                 </div>
 
-                <!-- Mensaje dulce al aceptar -->
                 <div id="thankyou-message" class="hidden mt-9 text-center bg-gradient-to-r from-green-900/70 via-yellow-900/40 to-green-900/70 rounded-2xl p-6 border-2 border-yellow-400/70 shadow-xl">
                     <p class="text-3xl mb-2">🎉✨🎄</p>
                     <h3 class="font-christmas text-3xl sm:text-4xl sparkle-text mb-2">
@@ -312,10 +275,12 @@
 
     <script>
         /* =========================================================
-           1. NIEVE ANIMADA EN EL FONDO (Responsive Canvas)
+           1. NIEVE ANIMADA
            ========================================================= */
         const snowCanvas = document.getElementById('snow-canvas');
         const snowCtx = snowCanvas.getContext('2d');
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
         let snowflakes = [];
 
         function resizeCanvases() {
@@ -362,10 +327,8 @@
         }
 
         /* =========================================================
-           2. CONFETI Y DESTELLOS DORADOS (Al decir "Sí, te perdono")
+           2. CONFETI Y DESTELLOS DORADOS
            ========================================================= */
-        const confettiCanvas = document.getElementById('confetti-canvas');
-        const confettiCtx = confettiCanvas.getContext('2d');
         let particles = [];
         let confettiAnimating = false;
 
@@ -428,146 +391,46 @@
         }
 
         /* =========================================================
-           3. MELODÍA "MI BURRITO SABANERO" (Cajita musical Web Audio API)
-           Funciona en iOS, Android y PC sin enlaces rotos ni CORS.
+           3. REPRODUCTOR REAL: MI BURRITO SABANERO (.mp3)
            ========================================================= */
-        let audioCtx = null;
-        let isPlaying = false;
-        let melodyTimer = null;
-        let noteIndex = 0;
+        const bgMusic = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('music-icon');
+        const musicDot = document.getElementById('music-status-dot');
 
-        // Frecuencias musicales (Hz)
-        const N = {
-            REST: 0,
-            G3: 196.00, A3: 220.00, B3: 246.94,
-            C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
-            C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99
-        };
-
-        // Secuencia de "Mi Burrito Sabanero" [nota, duración en ms]
-        const burritoMelody = [
-            // "Con mi burrito sabanero voy camino de Belén"
-            [N.G4, 210], [N.G4, 210], [N.C5, 240], [N.C5, 240],
-            [N.C5, 210], [N.D5, 210], [N.E5, 240], [N.E5, 240],
-            [N.E5, 210], [N.F5, 210], [N.E5, 240], [N.D5, 240],
-            [N.C5, 420], [N.REST, 140],
-
-            // "Con mi burrito sabanero voy camino de Belén"
-            [N.G4, 210], [N.G4, 210], [N.C5, 240], [N.C5, 240],
-            [N.C5, 210], [N.D5, 210], [N.E5, 240], [N.E5, 240],
-            [N.E5, 210], [N.F5, 210], [N.E5, 240], [N.D5, 240],
-            [N.C5, 420], [N.REST, 140],
-
-            // "Si me ven, si me ven, voy camino de Belén"
-            [N.E5, 210], [N.E5, 210], [N.F5, 340],
-            [N.D5, 210], [N.D5, 210], [N.E5, 340],
-            [N.C5, 210], [N.D5, 210], [N.E5, 240], [N.D5, 240],
-            [N.C5, 420], [N.REST, 120],
-
-            // "Si me ven, si me ven, voy camino de Belén"
-            [N.E5, 210], [N.E5, 210], [N.F5, 340],
-            [N.D5, 210], [N.D5, 210], [N.E5, 340],
-            [N.C5, 210], [N.D5, 210], [N.E5, 240], [N.D5, 240],
-            [N.C5, 460], [N.REST, 220],
-
-            // "Tuki tuki tuki tuki, tuki tuki tuki ta"
-            [N.G4, 180], [N.G4, 180], [N.G4, 180], [N.G4, 180],
-            [N.A4, 180], [N.G4, 180], [N.F4, 180], [N.E4, 340],
-            [N.F4, 180], [N.F4, 180], [N.F4, 180], [N.F4, 180],
-            [N.G4, 180], [N.F4, 180], [N.E4, 180], [N.D4, 360],
-
-            // "Apúrate mi burrito que ya vamos a llegar"
-            [N.G4, 210], [N.G4, 210], [N.C5, 240], [N.C5, 240],
-            [N.C5, 210], [N.D5, 210], [N.E5, 240], [N.E5, 240],
-            [N.E5, 210], [N.F5, 210], [N.E5, 240], [N.D5, 240],
-            [N.C5, 520], [N.REST, 380]
-        ];
-
-        function initAudioContext() {
-            if (!audioCtx) {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                audioCtx = new AudioContextClass();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-        }
-
-        function playMusicBoxNote(freq, durationMs) {
-            if (!audioCtx || freq === 0) return;
-
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const overtone = audioCtx.createOscillator();
-            const gainNode = audioCtx.createGain();
-
-            // Sonido cálido tipo cajita musical navideña
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now);
-
-            overtone.type = 'triangle';
-            overtone.frequency.setValueAtTime(freq * 2, now);
-
-            const overtoneGain = audioCtx.createGain();
-            overtoneGain.gain.setValueAtTime(0.06, now);
-
-            gainNode.gain.setValueAtTime(0.001, now);
-            gainNode.gain.exponentialRampToValueAtTime(0.16, now + 0.02);
-            gainNode.gain.exponentialRampToValueAtTime(0.001, now + (durationMs / 1000) * 1.15);
-
-            osc.connect(gainNode);
-            overtone.connect(overtoneGain);
-            overtoneGain.connect(gainNode);
-            gainNode.connect(audioCtx.destination);
-
-            osc.start(now);
-            overtone.start(now);
-            osc.stop(now + (durationMs / 1000) * 1.2);
-            overtone.stop(now + (durationMs / 1000) * 1.2);
-        }
-
-        function scheduleNextNote() {
-            if (!isPlaying) return;
-            const [freq, dur] = burritoMelody[noteIndex];
-            playMusicBoxNote(freq, dur);
-            noteIndex = (noteIndex + 1) % burritoMelody.length;
-            melodyTimer = setTimeout(scheduleNextNote, dur);
-        }
-
-        function updateMusicUI() {
-            const icon = document.getElementById('music-icon');
-            const dot = document.getElementById('music-status-dot');
-            if (isPlaying) {
-                icon.textContent = '🎵';
-                dot.className = 'w-2 h-2 rounded-full bg-green-400 animate-pulse';
+        function updateMusicUI(playing) {
+            if (playing) {
+                musicIcon.textContent = '🎵';
+                musicDot.className = 'w-2 h-2 rounded-full bg-green-400 animate-pulse';
             } else {
-                icon.textContent = '🔇';
-                dot.className = 'w-2 h-2 rounded-full bg-red-400';
+                musicIcon.textContent = '🔇';
+                musicDot.className = 'w-2 h-2 rounded-full bg-red-400';
             }
         }
 
         function startMusic() {
-            initAudioContext();
-            if (!isPlaying) {
-                isPlaying = true;
-                updateMusicUI();
-                scheduleNextNote();
+            bgMusic.volume = 0.7;
+            const playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+                playPromise
+                    .then(() => updateMusicUI(true))
+                    .catch((err) => {
+                        console.warn('No se pudo reproducir automáticamente:', err);
+                        updateMusicUI(false);
+                    });
             }
-        }
-
-        function stopMusic() {
-            isPlaying = false;
-            clearTimeout(melodyTimer);
-            updateMusicUI();
         }
 
         function toggleMusic() {
-            if (isPlaying) {
-                stopMusic();
-            } else {
+            if (bgMusic.paused) {
                 startMusic();
+            } else {
+                bgMusic.pause();
+                updateMusicUI(false);
             }
         }
+
+        bgMusic.addEventListener('play', () => updateMusicUI(true));
+        bgMusic.addEventListener('pause', () => updateMusicUI(false));
 
         /* =========================================================
            4. INTERACCIONES DE LA PÁGINA
@@ -582,10 +445,8 @@
         const thankyouMessage = document.getElementById('thankyou-message');
 
         function openGift() {
-            // Inicia "Mi Burrito Sabanero" de forma segura tras el toque del usuario
             startMusic();
 
-            // Animación de apertura
             giftBox.classList.remove('gift-float');
             giftBox.classList.add('gift-opening');
             openGiftBtn.disabled = true;
@@ -611,11 +472,9 @@
             forgivenessSection.classList.add('hidden');
             thankyouMessage.classList.remove('hidden');
             thankyouMessage.classList.add('letter-reveal');
-            // Segundo destello para celebrar
             setTimeout(launchGoldenSparkles, 450);
         });
 
-        // Inicialización al cargar la página
         window.addEventListener('resize', () => {
             resizeCanvases();
             createSnowflakes();
